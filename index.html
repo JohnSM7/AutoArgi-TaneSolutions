@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0046B8" />
+  <title>Auto Taller Argi · Mecánica, chapa y pintura en Vilanova i la Geltrú</title>
+  <meta name="description" content="Taller mecánico de confianza desde 1995 en Vilanova i la Geltrú. Mecánica, electricidad, chapa y pintura, neumáticos y revisiones. Presupuesto sin compromiso." />
+  <meta name="keywords" content="taller mecánico Vilanova, Auto Argi, mecánica, chapa y pintura, neumáticos, ITV, revisión coche Vilanova i la Geltrú" />
+  <link rel="icon" type="image/jpeg" href="public/logo-autoargi.jpg" />
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Auto Taller Argi · Tu taller de confianza en Vilanova" />
+  <meta property="og:description" content="Mecánica · Electricidad · Chapa y pintura · Neumáticos. Más de 30 años cuidando tu coche." />
+  <meta property="og:image" content="public/logo-autoargi.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind v3 CDN (rápido para demo) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            argi: {
+              blue:    '#0046B8',
+              blueDk:  '#003585',
+              blueLt:  '#1E63D6',
+              yellow:  '#FFD200',
+              yellowDk:'#E8B900',
+              ink:     '#0A1428',
+              soft:    '#F5F7FB'
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            body:    ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft:  '0 10px 30px -10px rgba(0,70,184,0.25)',
+            ring:  '0 0 0 6px rgba(255,210,0,0.18)'
+          },
+          backgroundImage: {
+            'grid':   "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
+            'noise':  "radial-gradient(circle at 20% 0%, rgba(30,99,214,.35), transparent 40%), radial-gradient(circle at 80% 90%, rgba(255,210,0,.18), transparent 45%)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Iconos (Lucide) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; color:#0A1428; -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+    /* Gradiente en el hero */
+    .hero-bg {
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(255,210,0,.18), transparent 60%),
+        radial-gradient(1000px 500px at -10% 110%, rgba(30,99,214,.35), transparent 60%),
+        linear-gradient(180deg, #001F66 0%, #0046B8 60%, #0A1428 100%);
+    }
+    .grid-overlay {
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    }
+
+    /* Texto destacado amarillo */
+    .hl { background: linear-gradient(180deg, transparent 60%, #FFD200 60%); padding: 0 .15em; }
+
+    /* Tarjetas con borde animado */
+    .svc-card {
+      position: relative; isolation: isolate; overflow: hidden;
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+    .svc-card::before {
+      content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px;
+      background: conic-gradient(from var(--a,0deg), #0046B8, #FFD200, #0046B8);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity:0; transition: opacity .4s ease;
+    }
+    .svc-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px -20px rgba(0,70,184,.35); }
+    .svc-card:hover::before { opacity:1; }
+    .svc-icon { transition: transform .35s ease; }
+    .svc-card:hover .svc-icon { transform: rotate(-6deg) scale(1.06); }
+
+    /* Botón principal */
+    .btn-primary {
+      background: linear-gradient(180deg, #FFD200 0%, #E8B900 100%);
+      color:#0A1428; font-weight:700; border-radius: 999px; padding: .9rem 1.5rem;
+      box-shadow: 0 10px 30px -10px rgba(255,210,0,.6), inset 0 -2px 0 rgba(0,0,0,.08);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 35px -10px rgba(255,210,0,.7); }
+    .btn-ghost {
+      border:1px solid rgba(255,255,255,.25); color:white; border-radius:999px; padding:.9rem 1.4rem;
+      background: rgba(255,255,255,.06); backdrop-filter: blur(6px);
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.5); }
+
+    /* Animación entrada - segura: visible por defecto, IntersectionObserver añade .in para repetir entrada */
+    .fade-up { opacity:1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
+    .js-anim .fade-up { opacity:0; transform: translateY(18px); }
+    .js-anim .fade-up.in { opacity:1; transform: translateY(0); }
+
+    /* Marquee */
+    .marquee { display:flex; gap:3rem; animation: scroll 28s linear infinite; }
+    @keyframes scroll { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+
+    /* Mobile bottom CTA */
+    .mobile-cta { box-shadow: 0 -10px 30px -10px rgba(0,0,0,.25); }
+
+    /* Hero floating card */
+    .float-y { animation: floatY 6s ease-in-out infinite; }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+    /* Decoración - rayas inclinadas */
+    .stripes {
+      background-image: repeating-linear-gradient(135deg, #0046B8 0 14px, #FFD200 14px 28px);
+    }
+
+    /* Forma SVG bordes */
+    .clip-tilt { clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 92%); }
+  </style>
+</head>
+<body class="bg-white antialiased">
+
+  <!-- =================== TOP STRIPE =================== -->
+  <div class="bg-argi-ink text-white text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-4">
+      <p class="flex items-center gap-2 opacity-90">
+        <i data-lucide="map-pin" class="w-4 h-4 text-argi-yellow"></i>
+        Ronda Ibèrica, 141 · Vilanova i la Geltrú
+      </p>
+      <div class="hidden sm:flex items-center gap-5 opacity-90">
+        <span class="flex items-center gap-2"><i data-lucide="clock-4" class="w-4 h-4 text-argi-yellow"></i>L–V 08:30–13:00 · 15:00–20:00</span>
+        <span class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 text-argi-yellow fill-argi-yellow"></i>4,2 ★ · 180+ reseñas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== NAV =================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <img src="public/logo-autoargi.jpg" alt="Logo Auto Argi" class="w-12 h-12 rounded-full ring-2 ring-argi-yellow/40 object-cover" />
+        <div class="leading-tight">
+          <p class="font-display font-extrabold text-argi-blue text-lg">Auto Taller Argi</p>
+          <p class="text-[11px] uppercase tracking-[.18em] text-argi-ink/60">Mecánica · Chapa · Pintura</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-argi-ink/80">
+        <a href="#servicios" class="hover:text-argi-blue transition">Servicios</a>
+        <a href="#proceso" class="hover:text-argi-blue transition">Cómo trabajamos</a>
+        <a href="#oferta" class="hover:text-argi-blue transition">Oferta revisión</a>
+        <a href="#sobre" class="hover:text-argi-blue transition">Sobre nosotros</a>
+        <a href="#contacto" class="hover:text-argi-blue transition">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:938145798" class="hidden sm:flex items-center gap-2 text-argi-blue font-semibold">
+          <i data-lucide="phone" class="w-4 h-4"></i> 938 145 798
+        </a>
+        <a href="#contacto" class="btn-primary text-sm hidden md:inline-flex items-center gap-2">
+          <i data-lucide="calendar-check-2" class="w-4 h-4"></i> Pedir cita
+        </a>
+        <button id="menuBtn" class="lg:hidden p-2 rounded-lg border border-black/10" aria-label="Menú">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div id="mobileMenu" class="lg:hidden hidden border-t border-black/5 bg-white">
+      <div class="px-4 py-3 grid gap-1 text-argi-ink font-medium">
+        <a href="#servicios" class="py-2">Servicios</a>
+        <a href="#proceso" class="py-2">Cómo trabajamos</a>
+        <a href="#oferta" class="py-2">Oferta revisión</a>
+        <a href="#sobre" class="py-2">Sobre nosotros</a>
+        <a href="#contacto" class="py-2">Contacto</a>
+        <a href="tel:938145798" class="py-2 text-argi-blue">📞 938 145 798</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== HERO =================== -->
+  <section class="relative hero-bg text-white overflow-hidden">
+    <div class="absolute inset-0 grid-overlay pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 pt-16 pb-28 lg:pt-24 lg:pb-36 grid lg:grid-cols-12 gap-10 items-center relative">
+      <!-- Texto -->
+      <div class="lg:col-span-7 fade-up">
+        <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs sm:text-sm">
+          <span class="w-2 h-2 rounded-full bg-argi-yellow animate-pulse"></span>
+          Más de <strong class="font-bold">30 años</strong> cuidando tu coche en Vilanova i la Geltrú
+        </span>
+        <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
+          Tu coche en las mejores manos.<br />
+          <span class="hl text-argi-ink">Mecánica de confianza</span> desde 1995.
+        </h1>
+        <p class="mt-6 text-lg/relaxed text-white/85 max-w-xl">
+          Mecánica, electricidad, chapa y pintura, neumáticos y revisiones completas.
+          Diagnóstico honesto, presupuesto sin compromiso y trato cercano.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#contacto" class="btn-primary inline-flex items-center gap-2">
+            <i data-lucide="calendar-check-2" class="w-5 h-5"></i> Pide cita ahora
+          </a>
+          <a href="tel:938145798" class="btn-ghost inline-flex items-center gap-2">
+            <i data-lucide="phone-call" class="w-5 h-5"></i> 938 145 798
+          </a>
+          <a href="https://wa.me/34938145798" target="_blank" class="btn-ghost inline-flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp
+          </a>
+        </div>
+
+        <!-- KPIs -->
+        <dl class="mt-12 grid grid-cols-3 max-w-lg gap-6 text-left">
+          <div>
+            <dt class="text-3xl font-extrabold font-display">30+</dt>
+            <dd class="text-xs uppercase tracking-widest text-white/65 mt-1">Años de experiencia</dd>
+          </div>
+          <div>
+            <dt class="text-3xl font-extrabold font-display">4,2<span class="text-argi-yellow">★</span></dt>
+            <dd class="text-xs uppercase tracking-widest text-white/65 mt-1">Reseñas en Google</dd>
+          </div>
+          <div>
+            <dt class="text-3xl font-extrabold font-display">100%</dt>
+            <dd class="text-xs uppercase tracking-widest text-white/65 mt-1">Marcas y modelos</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Tarjeta visual -->
+      <div class="lg:col-span-5 fade-up">
+        <div class="relative">
+          <!-- Glow detrás -->
+          <div class="absolute -inset-6 bg-noise blur-2xl opacity-70"></div>
+
+          <div class="relative bg-white text-argi-ink rounded-3xl shadow-soft p-6 sm:p-8">
+            <div class="flex items-center gap-4">
+              <img src="public/logo-autoargi.jpg" alt="Auto Argi" class="w-16 h-16 rounded-full ring-4 ring-argi-yellow/40 object-cover" />
+              <div>
+                <p class="font-display font-extrabold text-argi-blue text-xl">Oferta de revisión</p>
+                <p class="text-sm text-argi-ink/60">Cambio de aceite + filtro + niveles + presiones</p>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl border border-argi-blue/15 p-4">
+                <p class="text-xs uppercase tracking-widest text-argi-ink/60">Aceite 10W40</p>
+                <p class="mt-1 font-display text-3xl font-extrabold text-argi-blue">70€</p>
+                <p class="text-xs text-argi-ink/55">IVA incluido</p>
+              </div>
+              <div class="rounded-2xl border border-argi-yellow/40 p-4 bg-argi-yellow/10">
+                <p class="text-xs uppercase tracking-widest text-argi-ink/60">Aceite 5W30</p>
+                <p class="mt-1 font-display text-3xl font-extrabold text-argi-blue">90€</p>
+                <p class="text-xs text-argi-ink/55">IVA incluido</p>
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-2 text-sm">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-argi-blue mt-0.5"></i>Filtro de aceite incluido</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-argi-blue mt-0.5"></i>Verificación de niveles y presiones</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-argi-blue mt-0.5"></i>Diagnóstico visual de cortesía</li>
+            </ul>
+
+            <a href="#contacto" class="mt-6 inline-flex w-full justify-center items-center gap-2 btn-primary">
+              <i data-lucide="zap" class="w-4 h-4"></i> Reservar revisión
+            </a>
+            <p class="mt-3 text-[11px] text-argi-ink/50 text-center">Sin compromiso · Cita en 24h · Marcas y modelos</p>
+          </div>
+
+          <!-- Etiqueta flotante -->
+          <div class="hidden sm:flex absolute -top-5 -left-5 float-y items-center gap-2 bg-argi-yellow text-argi-ink rounded-2xl px-3 py-2 shadow-soft">
+            <i data-lucide="badge-check" class="w-4 h-4"></i>
+            <span class="text-sm font-semibold">Presupuesto sin compromiso</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Línea decorativa inferior -->
+    <div class="h-3 stripes"></div>
+  </section>
+
+  <!-- =================== MARQUEE TRUST =================== -->
+  <section class="bg-argi-soft py-6 overflow-hidden border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="text-center text-xs uppercase tracking-[.25em] text-argi-ink/55 mb-4">Trabajamos con todas las marcas</p>
+      <div class="relative">
+        <div class="marquee whitespace-nowrap text-2xl sm:text-3xl font-display font-extrabold text-argi-ink/30">
+          <span>SEAT</span><span>·</span><span>VOLKSWAGEN</span><span>·</span><span>RENAULT</span><span>·</span>
+          <span>PEUGEOT</span><span>·</span><span>CITROËN</span><span>·</span><span>FORD</span><span>·</span>
+          <span>OPEL</span><span>·</span><span>BMW</span><span>·</span><span>AUDI</span><span>·</span>
+          <span>MERCEDES</span><span>·</span><span>TOYOTA</span><span>·</span><span>HYUNDAI</span><span>·</span>
+          <span>KIA</span><span>·</span><span>NISSAN</span><span>·</span>
+          <!-- duplicado para loop -->
+          <span>SEAT</span><span>·</span><span>VOLKSWAGEN</span><span>·</span><span>RENAULT</span><span>·</span>
+          <span>PEUGEOT</span><span>·</span><span>CITROËN</span><span>·</span><span>FORD</span><span>·</span>
+          <span>OPEL</span><span>·</span><span>BMW</span><span>·</span><span>AUDI</span><span>·</span>
+          <span>MERCEDES</span><span>·</span><span>TOYOTA</span><span>·</span><span>HYUNDAI</span><span>·</span>
+          <span>KIA</span><span>·</span><span>NISSAN</span><span>·</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SERVICIOS =================== -->
+  <section id="servicios" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-2xl fade-up">
+        <span class="text-xs uppercase tracking-[.25em] text-argi-blue font-semibold">Servicios</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+          Todo lo que tu coche necesita, <span class="text-argi-blue">bajo un mismo techo</span>.
+        </h2>
+        <p class="mt-4 text-argi-ink/70 text-lg">
+          Atendemos cualquier marca y modelo con técnicos cualificados, equipos de diagnóstico modernos y recambios de calidad.
+        </p>
+      </div>
+
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card -->
+        <article class="svc-card fade-up rounded-3xl bg-white p-7 border border-black/5 shadow-[0_4px_24px_-12px_rgba(0,70,184,0.15)]">
+          <div class="svc-icon w-14 h-14 rounded-2xl bg-argi-blue text-white grid place-items-center">
+            <i data-lucide="wrench" class="w-7 h-7"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold">Mecánica general</h3>
+          <p class="mt-2 text-argi-ink/70">Frenos, embrague, distribución, escape, suspensión y reparaciones de motor.</p>
+          <a href="#contacto" class="mt-5 inline-flex items-center gap-1 text-argi-blue font-semibold">Pedir presupuesto <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+
+        <article class="svc-card fade-up rounded-3xl bg-white p-7 border border-black/5 shadow-[0_4px_24px_-12px_rgba(0,70,184,0.15)]">
+          <div class="svc-icon w-14 h-14 rounded-2xl bg-argi-yellow text-argi-ink grid place-items-center">
+            <i data-lucide="zap" class="w-7 h-7"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold">Electricidad y diagnóstico</h3>
+          <p class="mt-2 text-argi-ink/70">Centralitas, sensores, baterías y averías eléctricas con equipos OBD modernos.</p>
+          <a href="#contacto" class="mt-5 inline-flex items-center gap-1 text-argi-blue font-semibold">Pedir presupuesto <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+
+        <article class="svc-card fade-up rounded-3xl bg-white p-7 border border-black/5 shadow-[0_4px_24px_-12px_rgba(0,70,184,0.15)]">
+          <div class="svc-icon w-14 h-14 rounded-2xl bg-argi-blue text-white grid place-items-center">
+            <i data-lucide="paintbrush-2" class="w-7 h-7"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold">Chapa y pintura</h3>
+          <p class="mt-2 text-argi-ink/70">Reparación de carrocería tras un golpe, alisado y pintura con acabado de origen.</p>
+          <a href="#contacto" class="mt-5 inline-flex items-center gap-1 text-argi-blue font-semibold">Pedir presupuesto <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+
+        <article class="svc-card fade-up rounded-3xl bg-white p-7 border border-black/5 shadow-[0_4px_24px_-12px_rgba(0,70,184,0.15)]">
+          <div class="svc-icon w-14 h-14 rounded-2xl bg-argi-yellow text-argi-ink grid place-items-center">
+            <i data-lucide="circle-dot" class="w-7 h-7"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold">Neumáticos</h3>
+          <p class="mt-2 text-argi-ink/70">Cambio, equilibrado y alineación. Las mejores marcas con asesoramiento honesto.</p>
+          <a href="#contacto" class="mt-5 inline-flex items-center gap-1 text-argi-blue font-semibold">Pedir presupuesto <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+
+        <article class="svc-card fade-up rounded-3xl bg-white p-7 border border-black/5 shadow-[0_4px_24px_-12px_rgba(0,70,184,0.15)]">
+          <div class="svc-icon w-14 h-14 rounded-2xl bg-argi-blue text-white grid place-items-center">
+            <i data-lucide="droplets" class="w-7 h-7"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold">Revisiones y mantenimiento</h3>
+          <p class="mt-2 text-argi-ink/70">Cambio de aceite, filtros, niveles y puesta a punto antes de tus viajes.</p>
+          <a href="#oferta" class="mt-5 inline-flex items-center gap-1 text-argi-blue font-semibold">Ver oferta desde 70€ <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+
+        <article class="svc-card fade-up rounded-3xl bg-white p-7 border border-black/5 shadow-[0_4px_24px_-12px_rgba(0,70,184,0.15)]">
+          <div class="svc-icon w-14 h-14 rounded-2xl bg-argi-yellow text-argi-ink grid place-items-center">
+            <i data-lucide="package" class="w-7 h-7"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-bold">Recambios y accesorios</h3>
+          <p class="mt-2 text-argi-ink/70">Tienda con repuestos originales y compatibles para todo tipo de vehículos.</p>
+          <a href="#contacto" class="mt-5 inline-flex items-center gap-1 text-argi-blue font-semibold">Consultar disponibilidad <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PROCESO =================== -->
+  <section id="proceso" class="py-24 bg-argi-soft relative overflow-hidden">
+    <div class="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-argi-blue/5 blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full bg-argi-yellow/10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 relative">
+      <div class="max-w-2xl fade-up">
+        <span class="text-xs uppercase tracking-[.25em] text-argi-blue font-semibold">Cómo trabajamos</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+          Sencillo, transparente y <span class="text-argi-blue">sin sorpresas</span>.
+        </h2>
+        <p class="mt-4 text-argi-ink/70 text-lg">Una experiencia clara, de principio a fin.</p>
+      </div>
+
+      <ol class="mt-14 grid md:grid-cols-4 gap-6">
+        <li class="fade-up bg-white rounded-2xl p-6 border border-black/5 relative">
+          <span class="absolute -top-4 left-6 w-9 h-9 rounded-full bg-argi-yellow font-bold grid place-items-center font-display">1</span>
+          <i data-lucide="calendar-check-2" class="w-7 h-7 text-argi-blue"></i>
+          <h3 class="mt-4 font-display text-lg font-bold">Pide tu cita</h3>
+          <p class="mt-1 text-argi-ink/70 text-sm">Por teléfono, WhatsApp o formulario. Te respondemos en menos de 24h.</p>
+        </li>
+        <li class="fade-up bg-white rounded-2xl p-6 border border-black/5 relative">
+          <span class="absolute -top-4 left-6 w-9 h-9 rounded-full bg-argi-yellow font-bold grid place-items-center font-display">2</span>
+          <i data-lucide="search-check" class="w-7 h-7 text-argi-blue"></i>
+          <h3 class="mt-4 font-display text-lg font-bold">Diagnóstico</h3>
+          <p class="mt-1 text-argi-ink/70 text-sm">Revisamos tu coche y te explicamos con claridad lo que necesita.</p>
+        </li>
+        <li class="fade-up bg-white rounded-2xl p-6 border border-black/5 relative">
+          <span class="absolute -top-4 left-6 w-9 h-9 rounded-full bg-argi-yellow font-bold grid place-items-center font-display">3</span>
+          <i data-lucide="file-text" class="w-7 h-7 text-argi-blue"></i>
+          <h3 class="mt-4 font-display text-lg font-bold">Presupuesto sin compromiso</h3>
+          <p class="mt-1 text-argi-ink/70 text-sm">No empezamos hasta que tú lo apruebas. Cero letra pequeña.</p>
+        </li>
+        <li class="fade-up bg-white rounded-2xl p-6 border border-black/5 relative">
+          <span class="absolute -top-4 left-6 w-9 h-9 rounded-full bg-argi-yellow font-bold grid place-items-center font-display">4</span>
+          <i data-lucide="key-round" class="w-7 h-7 text-argi-blue"></i>
+          <h3 class="mt-4 font-display text-lg font-bold">A rodar</h3>
+          <p class="mt-1 text-argi-ink/70 text-sm">Te entregamos el coche listo, con garantía y consejos de mantenimiento.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- =================== OFERTA =================== -->
+  <section id="oferta" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="fade-up order-2 lg:order-1">
+        <span class="text-xs uppercase tracking-[.25em] text-argi-blue font-semibold">Oferta destacada</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+          Revisión completa <span class="hl text-argi-ink">desde 70€</span>
+        </h2>
+        <p class="mt-4 text-argi-ink/70 text-lg">
+          Mantén tu coche en forma con nuestra revisión a precio cerrado. Cambio de aceite, filtro,
+          verificación de niveles y presión de neumáticos. Sin sustos.
+        </p>
+
+        <div class="mt-8 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl border-2 border-argi-blue/15 p-5">
+            <p class="text-xs uppercase tracking-widest text-argi-ink/60">Pack 10W40</p>
+            <p class="mt-1 font-display text-4xl font-extrabold text-argi-blue">70€</p>
+            <ul class="mt-3 space-y-1 text-sm text-argi-ink/70">
+              <li>· Cambio de aceite 10W40</li>
+              <li>· Filtro de aceite</li>
+              <li>· Niveles y presiones</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border-2 border-argi-yellow p-5 bg-argi-yellow/10 relative">
+            <span class="absolute -top-3 right-4 bg-argi-blue text-white text-[10px] uppercase tracking-widest px-2 py-1 rounded-full">Más elegida</span>
+            <p class="text-xs uppercase tracking-widest text-argi-ink/60">Pack 5W30</p>
+            <p class="mt-1 font-display text-4xl font-extrabold text-argi-blue">90€</p>
+            <ul class="mt-3 space-y-1 text-sm text-argi-ink/70">
+              <li>· Cambio de aceite 5W30</li>
+              <li>· Filtro de aceite</li>
+              <li>· Niveles y presiones</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#contacto" class="btn-primary inline-flex items-center gap-2">
+            <i data-lucide="calendar-check-2" class="w-5 h-5"></i> Reservar mi revisión
+          </a>
+          <a href="https://wa.me/34938145798?text=Hola%2C%20quiero%20reservar%20una%20revisi%C3%B3n" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-argi-blue text-argi-blue font-semibold hover:bg-argi-blue hover:text-white transition">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Reservar por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="fade-up order-1 lg:order-2">
+        <div class="relative rounded-3xl overflow-hidden shadow-soft aspect-[4/5]">
+          <img src="https://files.123inventatuweb.com/92/e1/92e104f7-53aa-4480-9713-310c4ca3d69b.jpg"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1486006920555-c77dcf18193c?q=80&w=1200&auto=format&fit=crop'"
+               alt="Revisión de coche en Auto Argi" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0"></div>
+          <div class="absolute bottom-6 left-6 right-6 text-white">
+            <p class="font-display font-bold text-2xl">Cuidamos cada detalle</p>
+            <p class="text-sm text-white/80 mt-1">Aceite, filtros, frenos, luces, niveles y presión. Todo bajo control.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SOBRE NOSOTROS =================== -->
+  <section id="sobre" class="py-24 bg-argi-ink text-white relative overflow-hidden">
+    <div class="absolute inset-0 grid-overlay opacity-40 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-12 items-center relative">
+      <div class="lg:col-span-5 fade-up">
+        <span class="text-xs uppercase tracking-[.25em] text-argi-yellow font-semibold">Quiénes somos</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+          Tres décadas <span class="text-argi-yellow">cuidando vecinos</span> en Vilanova.
+        </h2>
+        <p class="mt-5 text-white/80 text-lg leading-relaxed">
+          Auto Taller Argi es un negocio familiar fundado en 1995 en Vilanova i la Geltrú. Nos avalan más de
+          30 años de trabajo bien hecho, atendiendo a clientes que repiten generación tras generación.
+        </p>
+        <p class="mt-3 text-white/70">
+          Creemos en explicar las cosas claras, en cobrar lo justo y en tratar tu coche como si fuera nuestro.
+          Por eso nuestra mejor publicidad son las recomendaciones de quienes ya nos conocen.
+        </p>
+
+        <div class="mt-8 grid grid-cols-3 gap-4">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p class="font-display text-2xl font-extrabold">1995</p>
+            <p class="text-xs text-white/65 mt-1">Año de fundación</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p class="font-display text-2xl font-extrabold">+5.000</p>
+            <p class="text-xs text-white/65 mt-1">Coches atendidos</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p class="font-display text-2xl font-extrabold">100%</p>
+            <p class="text-xs text-white/65 mt-1">Trato cercano</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 fade-up">
+        <div class="grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4 aspect-[4/3]">
+          <img src="https://files.123inventatuweb.com/6e/56/6e560482-4c21-4b84-8f6d-6114fdc0e71f.jpg"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1632823471565-1ecdf5c6da77?q=80&w=900&auto=format&fit=crop'"
+               alt="Servicios Auto Argi" class="rounded-2xl object-cover w-full h-full row-span-2" />
+          <img src="https://files.123inventatuweb.com/cc/d7/ccd7cb13-00a3-4f12-8164-e5f42d96aa82.jpg"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1599256871680-fdf69ad95ee2?q=80&w=900&auto=format&fit=crop'"
+               alt="Tienda de recambios Auto Argi" class="rounded-2xl object-cover w-full h-full" />
+          <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=900&auto=format&fit=crop"
+               alt="Mecánico trabajando" class="rounded-2xl object-cover w-full h-full" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== TESTIMONIOS =================== -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-2xl fade-up">
+        <span class="text-xs uppercase tracking-[.25em] text-argi-blue font-semibold">Lo que dicen nuestros clientes</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+          <span class="text-argi-blue">4,2 ★</span> en Google con más de 180 reseñas
+        </h2>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <figure class="fade-up rounded-3xl border border-black/5 p-7 shadow-[0_4px_24px_-12px_rgba(0,70,184,0.15)]">
+          <div class="flex gap-1 text-argi-yellow">
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+          </div>
+          <blockquote class="mt-4 text-argi-ink/85 leading-relaxed">
+            “Llevo años llevando mi coche y los de mi familia. Siempre claros con el presupuesto y muy cercanos.
+            En Vilanova no hay otro taller como Argi.”
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-argi-blue text-white grid place-items-center font-bold">M</div>
+            <div>
+              <p class="font-semibold">Marta R.</p>
+              <p class="text-xs text-argi-ink/55">Cliente desde 2014</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="fade-up rounded-3xl border border-black/5 p-7 shadow-[0_4px_24px_-12px_rgba(0,70,184,0.15)]">
+          <div class="flex gap-1 text-argi-yellow">
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+          </div>
+          <blockquote class="mt-4 text-argi-ink/85 leading-relaxed">
+            “Me solucionaron una avería eléctrica que en otro sitio no detectaban. Profesionales y honestos,
+            te explican todo paso a paso.”
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-argi-yellow text-argi-ink grid place-items-center font-bold">J</div>
+            <div>
+              <p class="font-semibold">Jordi P.</p>
+              <p class="text-xs text-argi-ink/55">Diagnóstico electrónico</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="fade-up rounded-3xl border border-black/5 p-7 shadow-[0_4px_24px_-12px_rgba(0,70,184,0.15)]">
+          <div class="flex gap-1 text-argi-yellow">
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-argi-yellow"></i>
+          </div>
+          <blockquote class="mt-4 text-argi-ink/85 leading-relaxed">
+            “Le hicieron chapa y pintura tras un golpe y quedó como nuevo. Buen precio y entregaron en plazo.
+            Súper recomendable.”
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-argi-blue text-white grid place-items-center font-bold">C</div>
+            <div>
+              <p class="font-semibold">Carla M.</p>
+              <p class="text-xs text-argi-ink/55">Chapa y pintura</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FAQ =================== -->
+  <section class="py-24 bg-argi-soft">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center fade-up">
+        <span class="text-xs uppercase tracking-[.25em] text-argi-blue font-semibold">Preguntas frecuentes</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold">¿Tienes dudas?</h2>
+        <p class="mt-3 text-argi-ink/70">Resolvemos lo más habitual. Si no encuentras tu respuesta, llámanos.</p>
+      </div>
+
+      <div class="mt-12 space-y-3">
+        <details class="fade-up group bg-white rounded-2xl border border-black/5 p-5 open:shadow-soft" open>
+          <summary class="flex items-center justify-between cursor-pointer list-none font-display text-lg font-semibold">
+            <span>¿Hace falta cita previa?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-argi-blue group-open:hidden"></i>
+            <i data-lucide="minus" class="w-5 h-5 text-argi-blue hidden group-open:inline"></i>
+          </summary>
+          <p class="mt-3 text-argi-ink/70">Recomendamos pedir cita por teléfono o WhatsApp para asegurarte de ser atendido sin esperas. Para urgencias, llámanos y haremos lo posible por encajarte el mismo día.</p>
+        </details>
+
+        <details class="fade-up group bg-white rounded-2xl border border-black/5 p-5 open:shadow-soft">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-display text-lg font-semibold">
+            <span>¿El presupuesto es realmente sin compromiso?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-argi-blue group-open:hidden"></i>
+            <i data-lucide="minus" class="w-5 h-5 text-argi-blue hidden group-open:inline"></i>
+          </summary>
+          <p class="mt-3 text-argi-ink/70">Sí. Revisamos el coche, te explicamos lo que hace falta y te damos un presupuesto detallado por escrito. No empezamos hasta que tú lo apruebas.</p>
+        </details>
+
+        <details class="fade-up group bg-white rounded-2xl border border-black/5 p-5 open:shadow-soft">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-display text-lg font-semibold">
+            <span>¿Trabajáis con cualquier marca?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-argi-blue group-open:hidden"></i>
+            <i data-lucide="minus" class="w-5 h-5 text-argi-blue hidden group-open:inline"></i>
+          </summary>
+          <p class="mt-3 text-argi-ink/70">Sí. Atendemos cualquier marca y modelo, gasolina, diésel e híbridos. También gestionamos recambios originales y compatibles según tu preferencia.</p>
+        </details>
+
+        <details class="fade-up group bg-white rounded-2xl border border-black/5 p-5 open:shadow-soft">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-display text-lg font-semibold">
+            <span>¿Aceptáis tarjeta y pago por móvil?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-argi-blue group-open:hidden"></i>
+            <i data-lucide="minus" class="w-5 h-5 text-argi-blue hidden group-open:inline"></i>
+          </summary>
+          <p class="mt-3 text-argi-ink/70">Por supuesto. Visa, Mastercard, AMEX y pago por móvil mediante NFC. También efectivo si lo prefieres.</p>
+        </details>
+
+        <details class="fade-up group bg-white rounded-2xl border border-black/5 p-5 open:shadow-soft">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-display text-lg font-semibold">
+            <span>¿Tenéis acceso adaptado?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-argi-blue group-open:hidden"></i>
+            <i data-lucide="minus" class="w-5 h-5 text-argi-blue hidden group-open:inline"></i>
+          </summary>
+          <p class="mt-3 text-argi-ink/70">Sí, las instalaciones son accesibles para personas con movilidad reducida y disponemos de aseos adaptados.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== CONTACTO =================== -->
+  <section id="contacto" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12">
+      <!-- Form -->
+      <div class="fade-up">
+        <span class="text-xs uppercase tracking-[.25em] text-argi-blue font-semibold">Pide cita</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+          Cuéntanos qué necesita tu coche.
+        </h2>
+        <p class="mt-3 text-argi-ink/70 text-lg">Te respondemos en menos de 24h con un presupuesto sin compromiso.</p>
+
+        <form id="contactForm" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-1">
+            <label class="text-sm font-medium text-argi-ink/80">Nombre</label>
+            <input required type="text" name="nombre" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 focus:border-argi-blue focus:ring-2 focus:ring-argi-blue/20 outline-none" placeholder="Tu nombre" />
+          </div>
+          <div class="sm:col-span-1">
+            <label class="text-sm font-medium text-argi-ink/80">Teléfono</label>
+            <input required type="tel" name="telefono" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 focus:border-argi-blue focus:ring-2 focus:ring-argi-blue/20 outline-none" placeholder="600 000 000" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-sm font-medium text-argi-ink/80">Servicio que necesitas</label>
+            <select name="servicio" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 focus:border-argi-blue focus:ring-2 focus:ring-argi-blue/20 outline-none">
+              <option>Mecánica general</option>
+              <option>Electricidad y diagnóstico</option>
+              <option>Chapa y pintura</option>
+              <option>Neumáticos</option>
+              <option>Revisión / cambio de aceite</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-sm font-medium text-argi-ink/80">Mensaje</label>
+            <textarea name="mensaje" rows="4" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 focus:border-argi-blue focus:ring-2 focus:ring-argi-blue/20 outline-none" placeholder="Cuéntanos qué le pasa o qué necesitas"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap gap-3">
+            <button type="submit" class="btn-primary inline-flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> Enviar solicitud
+            </button>
+            <a href="https://wa.me/34938145798" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-argi-blue text-argi-blue font-semibold hover:bg-argi-blue hover:text-white transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> Hablar por WhatsApp
+            </a>
+          </div>
+          <p class="sm:col-span-2 text-xs text-argi-ink/50">Al enviar aceptas que te contactemos para gestionar tu cita. No usamos tus datos para nada más.</p>
+        </form>
+      </div>
+
+      <!-- Info + mapa -->
+      <div class="fade-up">
+        <div class="rounded-3xl bg-argi-soft p-6 sm:p-8 border border-black/5">
+          <h3 class="font-display text-2xl font-bold">Auto Taller Argi</h3>
+          <p class="text-argi-ink/70 text-sm">Ronda Ibèrica, 141 · 08800 Vilanova i la Geltrú · Barcelona</p>
+
+          <div class="mt-5 grid sm:grid-cols-2 gap-4">
+            <a href="tel:938145798" class="flex items-center gap-3 p-4 bg-white rounded-2xl border border-black/5 hover:border-argi-blue/30 transition">
+              <span class="w-10 h-10 rounded-xl bg-argi-blue text-white grid place-items-center"><i data-lucide="phone" class="w-5 h-5"></i></span>
+              <div>
+                <p class="text-xs text-argi-ink/55 uppercase tracking-widest">Llámanos</p>
+                <p class="font-semibold">938 145 798</p>
+              </div>
+            </a>
+            <a href="mailto:autoargi@gmail.com" class="flex items-center gap-3 p-4 bg-white rounded-2xl border border-black/5 hover:border-argi-blue/30 transition">
+              <span class="w-10 h-10 rounded-xl bg-argi-yellow text-argi-ink grid place-items-center"><i data-lucide="mail" class="w-5 h-5"></i></span>
+              <div>
+                <p class="text-xs text-argi-ink/55 uppercase tracking-widest">Escríbenos</p>
+                <p class="font-semibold">autoargi@gmail.com</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="mt-5 p-4 bg-white rounded-2xl border border-black/5">
+            <p class="text-xs text-argi-ink/55 uppercase tracking-widest mb-3 flex items-center gap-2"><i data-lucide="clock-4" class="w-4 h-4"></i> Horario</p>
+            <ul class="text-sm space-y-1.5">
+              <li class="flex justify-between"><span>Lunes a Viernes</span><span class="font-semibold">08:30–13:00 · 15:00–20:00</span></li>
+              <li class="flex justify-between"><span>Sábado</span><span class="font-semibold">09:00–13:00</span></li>
+              <li class="flex justify-between text-argi-ink/55"><span>Domingo</span><span>Cerrado</span></li>
+            </ul>
+          </div>
+
+          <div class="mt-5 rounded-2xl overflow-hidden border border-black/5 aspect-[16/10]">
+            <iframe
+              src="https://www.google.com/maps?q=Ronda+Ib%C3%A8rica+141,+08800+Vilanova+i+la+Geltr%C3%BA&output=embed"
+              width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Auto Argi"></iframe>
+          </div>
+
+          <div class="mt-5 flex items-center gap-3">
+            <a href="https://www.facebook.com/people/AutoTaller-Argi/100064171443120/" target="_blank" class="w-10 h-10 grid place-items-center rounded-full bg-argi-blue text-white hover:bg-argi-blueDk transition" aria-label="Facebook">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.instagram.com/autoargi" target="_blank" class="w-10 h-10 grid place-items-center rounded-full bg-argi-blue text-white hover:bg-argi-blueDk transition" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="https://share.google/aGxPVj5iztgtv8dCs" target="_blank" class="ml-auto inline-flex items-center gap-2 text-sm font-semibold text-argi-blue">
+              Ver en Google <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FOOTER =================== -->
+  <footer class="bg-argi-ink text-white pt-16 pb-24 lg:pb-12">
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-4 gap-10">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3">
+          <img src="public/logo-autoargi.jpg" alt="Auto Argi" class="w-12 h-12 rounded-full ring-2 ring-argi-yellow/40 object-cover" />
+          <div>
+            <p class="font-display font-extrabold text-lg">Auto Taller Argi</p>
+            <p class="text-xs text-white/55 uppercase tracking-widest">Mecánica · Recambios · Plantxa · Pintura</p>
+          </div>
+        </div>
+        <p class="mt-5 text-white/70 max-w-md">
+          Tu taller de confianza en Vilanova i la Geltrú desde 1995. Trato cercano, presupuesto transparente y servicio integral para tu vehículo.
+        </p>
+      </div>
+
+      <div>
+        <p class="text-xs uppercase tracking-widest text-white/55">Servicios</p>
+        <ul class="mt-4 space-y-2 text-white/85">
+          <li><a href="#servicios" class="hover:text-argi-yellow transition">Mecánica general</a></li>
+          <li><a href="#servicios" class="hover:text-argi-yellow transition">Chapa y pintura</a></li>
+          <li><a href="#servicios" class="hover:text-argi-yellow transition">Neumáticos</a></li>
+          <li><a href="#servicios" class="hover:text-argi-yellow transition">Recambios</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs uppercase tracking-widest text-white/55">Contacto</p>
+        <ul class="mt-4 space-y-2 text-white/85">
+          <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-1 text-argi-yellow"></i> Ronda Ibèrica, 141 · 08800 Vilanova i la Geltrú</li>
+          <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-argi-yellow"></i> <a href="tel:938145798" class="hover:text-argi-yellow">938 145 798</a></li>
+          <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-argi-yellow"></i> <a href="mailto:autoargi@gmail.com" class="hover:text-argi-yellow">autoargi@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 mt-12 pt-6 border-t border-white/10 flex flex-wrap gap-3 justify-between text-xs text-white/55">
+      <p>© <span id="yr"></span> Auto Taller Argi SL · Todos los derechos reservados.</p>
+      <p>Demo de landing creada con ❤ para autoargi.es</p>
+    </div>
+  </footer>
+
+  <!-- =================== MOBILE STICKY CTA =================== -->
+  <div class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white mobile-cta border-t border-black/5">
+    <div class="grid grid-cols-2">
+      <a href="tel:938145798" class="flex items-center justify-center gap-2 py-4 font-semibold text-argi-blue">
+        <i data-lucide="phone" class="w-5 h-5"></i> Llamar
+      </a>
+      <a href="https://wa.me/34938145798" target="_blank" class="flex items-center justify-center gap-2 py-4 font-semibold text-white bg-argi-blue">
+        <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- =================== JS =================== -->
+  <script>
+    // Activa animaciones solo si JS está disponible
+    document.body.classList.add('js-anim');
+
+    // Iconos
+    lucide.createIcons();
+
+    // Año en footer
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Animación de entrada con IntersectionObserver
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    // Form (demo)
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const txt = `Hola Auto Argi, soy ${data.get('nombre')} (${data.get('telefono')}). Necesito: ${data.get('servicio')}. ${data.get('mensaje') || ''}`;
+      window.open(`https://wa.me/34938145798?text=${encodeURIComponent(txt)}`, '_blank');
+    });
+  </script>
+</body>
+</html>
